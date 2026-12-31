@@ -1,6 +1,6 @@
 # Godot Android Port · Minis Skill
 
-这是为 [Minis](https://github.com/OpenMinis/OpenMinis) 开发的社区技能，可在 Android ARM64 手机上将 Godot 4.8 源工程导出为可验签的 APK。
+这是为 [Minis（OpenMinis）](https://github.com/OpenMinis/OpenMinis) 开发的社区技能，可在 Android ARM64 手机上将 Godot 4.8 源工程导出为可验签的 APK。
 
 还没安装 Minis？先从 [Minis 官方发布页下载 Android 应用](https://github.com/OpenMinis/OpenMinis/releases)，再按下方说明导入技能。
 
