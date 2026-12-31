@@ -52,3 +52,13 @@ python3 -IB tools/signals.py
 ```
 
 Linux / Python 3.10+，上述检查无需引擎。签名策略是可选的，不代替人工审核。反馈请附脱敏复现步骤和首条异常，不要上传密钥、令牌、工程包或设备完整日志。
+
+## 开源协议 · License
+
+Copyright © 2026 chenqirui51200
+
+本仓库的原创脚本、技能说明和文档采用 [Mozilla Public License 2.0（MPL-2.0）](LICENSE)。允许商用和修改。对外分发时，受 MPL 约束的文件及其修改须按 MPL-2.0 提供源码；独立文件可以使用其他协议。
+
+仅使用本技能导出 APK，不会使你的游戏自动适用 MPL-2.0。Godot、Minis、第三方工具和游戏素材仍遵循各自的许可。
+
+> This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
