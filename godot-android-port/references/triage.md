@@ -16,3 +16,9 @@ List every path read by FileAccess and enumerated by DirAccess. Also review wrap
 ## Additional preflight limits
 
 Check unresolved text scene references, static preloads, platform-specific main overrides, nested roots and Git LFS placeholders. The scanner masks ordinary comments and single-line strings; multiline GDScript strings, generated resources, runtime `load` and platform options still require manual review. Review `config_hints` alongside effective project settings. Check case, remaps and `.gdignore`. Missing configuration stops the scan.
+
+## Reading this report
+
+- `required_raw`: common literal FileAccess, ConfigFile and image reads, including some simple constants. Review plain `.cfg` files for secrets before declaring them. Never export editor credentials, presets or app-local saves. Paths under `.gdignore` are not usable. A missing original, binary scene/resource, custom import hook, or mismatched import sidecar requires manual review.
+- `dynamic`: unresolved raw reads. `resource_calls`: indirect resource loads or scene changes. These last hints are not a request to include compiled resources as raw files. Trace each route to its possible destinations and test each level. Static scanning cannot follow arbitrary wrappers or variable reassignment.
+- An app-local `user://override.ini` is distinct from an external override file. Test both a clean install and relaunch after a settings change; an active renderer can differ from `project.godot`. Inspect any surviving user data before planning an upgrade.

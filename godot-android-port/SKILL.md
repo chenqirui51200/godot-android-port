@@ -1,8 +1,8 @@
 ---
 name: godot-android-port
-description: Assess, adapt and export Godot projects to ARM64 APKs locally in Minis on Android. Diagnose glibc, SDK, signing and black screens. 在手机本地评估和移植 Godot 工程、导出安卓 APK、排查签名和黑屏。Automated path for Godot 4.8 standard GDScript without Gradle; triage other projects first.
-version: 0.9.6
-triggers: Godot安卓移植, Godot导出APK, Godot ARM64, Godot to APK
+description: 用 Minis（OpenMinis）在安卓手机上检查 Godot 源工程、移植游戏、适配触屏，在本地打包、签名并验证 ARM64 APK，排查资源丢失、黑屏和闪退。Port Godot games to Android, export and verify APKs on-device; diagnose glibc, SDK, signing and touch issues. Automate Godot 4.8 standard GDScript without Gradle; assess other versions first.
+version: 0.9.7
+triggers: Godot安卓移植, Godot APK, 导出APK, 触屏适配, 黑屏, 闪退, APK签名
 ---
 # Godot Android port on Minis
 
@@ -29,7 +29,7 @@ qa inspect "$SRC"
 
 ## 2. Check tools and cache
 
-Check ARM64 (`aarch64`), disk space and `python3 rg curl ar xz zstd readelf java keytool adb`. Install only missing Alpine packages: `python3 ripgrep curl binutils xz zstd openjdk17-jdk android-tools`. Java 17 and `/usr/bin/adb` are required. Keep tools outside the project. Announce the initial download (~170 MiB) first. Default shared cache: `/var/minis/shared/godot-cache`. Override with `GODOT_PORT_CACHE` in every shell if needed. Use only your own trusted cache: a local inventory cannot protect against replacement of both the files and the inventory.
+Check ARM64 (`aarch64`), disk space and `python3 rg curl ar xz zstd readelf java keytool adb`. Install only missing Alpine packages: `python3 ripgrep curl binutils xz zstd openjdk17-jdk android-tools`. Java 17 and `/usr/bin/adb` are required. Keep tools outside the project. Announce the initial download (~170 MiB) first. Default shared cache: `/var/minis/shared/godot-cache`. Override with `GODOT_PORT_CACHE` in every shell if needed. Use a trusted private cache. The scripts pin the extracted inventory and check the path-specific SDK wrapper separately. If a cache was moved, rebuild it from verified downloads; never edit its inventory.
 
 ```sh
 python3 -I "$D/port.py" setup  # add --offline for a populated cache
@@ -40,7 +40,7 @@ Check each result before continuing. Stop on hash, version or library failure. D
 
 ## 3. Build in isolation
 
-For clean projects needing no special filters or edits, choose a **new, nonexistent** absolute work directory `W` outside the source. Use the actual application ID, integer version code and version name, not the examples. Each rebuild requires a new `W`. Do not overwrite original files. For a new environment, first probe with a minimal original Node project in its own work directory.
+For clean projects needing no special filters or edits, choose a **new, nonexistent** absolute work directory `W` outside the source. Use the actual application ID, integer version code and version name, not the examples. Each rebuild requires a new `W`. Do not overwrite original files. For a new environment, run the original Node probe in `references/first-run.md`. Keep SRC and W intact at their original locations through signing. Do not reuse v0.9.6 state.
 
 ```sh
 python3 -I "$D/port.py" build "$SRC" "$W" org.example.app 1 1.0
@@ -60,7 +60,7 @@ For adaptation, use a separate reviewed source copy and separate results. Preser
 
 ## 4. Sign and verify
 
-Review a fresh unsigned artifact from this run only. Reconcile the phase exit codes, asset count, actual start markers and input hashes. Never repair a failed state by editing JSON. The automatic signer rechecks these facts and the six logs. Choose **one** route. For testing, use a disposable key, never an upgrade key:
+Open `W/package-audit.json` **before signing**: check actual permissions, SDK, launcher target, orientation, package, version and individual payload paths against the plan. See `references/first-run.md` for a summary command. Review a fresh unsigned artifact from this run only. Reconcile the phase exit codes, asset count, actual start markers and input hashes. Never repair a failed state by editing JSON. The automatic signer rechecks these facts, six logs, source and staged snapshots, the preset, package inventory and `build-seal.json`. A seal detects accidental edits; it is not a signature. Keep paths and reports private. Choose **one** route. For testing, use a disposable key, never an upgrade key:
 
 ```sh
 python3 -I "$D/finish.py" "$W" --test
@@ -115,3 +115,7 @@ qa apk "$W/candidate.apk" "$J" && sha256sum "$W/candidate.apk"
 ```
 
 For this manual route separately verify the step 4 manifest fields using trusted `aapt2 dump badging`, `aapt2 dump xmltree --file AndroidManifest.xml` or a binary AXML reader. `qa apk` alone does not check them.
+
+## License
+
+Copyright © 2026 chenqirui51200. This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. This does not relicense your game.
