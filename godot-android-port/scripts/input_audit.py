@@ -30,8 +30,18 @@ def summarize(root):
             skipped += 1
             continue
         s = re.sub(r'(?m)^[ \t]*[#;].*$', '', s)
-        events.update(re.findall(r'\b(?:TouchScreenButton|InputEvent\w+)\b', s))
-        refs.update(re.findall(r'(?:is_action_\w+|get_action_strength|action_press|action_release)\s*\(\s*&?["\x27]([^"\x27\n]+)', s))
+        if f.suffix.lower()=='.gd':
+            masked=re.sub(r"\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])*'|#[^\n]*",lambda m:' '*len(m[0]),s)
+            events.update(re.findall(r'\b(?:TouchScreenButton|InputEvent\w+)\b',masked))
+            for call in re.finditer(r'\b(is_action_\w+|get_action_(?:raw_)?strength|action_press|action_release|get_vector|get_axis)\s*\(',masked):
+                args=s[call.end():masked.find(')',call.end())]
+                if call[1] in ('get_axis','get_vector'):
+                    refs.update(re.findall(r'["\x27]([^"\x27\n]+)["\x27]',args))
+                else:
+                    m=re.match(r'\s*&?["\x27]([^"\x27\n]+)',args)
+                    if m:refs.add(m[1])
+            continue
+        events.update(re.findall(r'\btype="(TouchScreenButton|InputEvent\w+)"',s))
         for node in re.split(r'(?m)^\[node ', s)[1:]:
             if 'type="TouchScreenButton"' in node.partition('\n')[0]:
                 buttons.update(re.findall(r'(?m)^action\s*=\s*&?"([^"\n]+)"', node))

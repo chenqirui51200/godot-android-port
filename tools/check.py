@@ -7,6 +7,7 @@ if not __debug__:
 root = Path(__file__).resolve().parents[1] / 'godot-android-port'
 files = ['SKILL.md'] + ['scripts/'+f for f in (
     'finish.py', 'input_audit.py', 'port.py', 'qa.py', 'runtime.py', 'toolchain.json')]
+files += ['scripts/triage.py','scripts/handoff.py','references/triage.md','references/gameplay.md','references/diagnostics.md','references/acceptance.md']
 for name in files:
     f = root / name
     assert f.is_file() and not f.is_symlink(), name
@@ -44,6 +45,8 @@ fire={"events":[Object(InputEventKey)]}
 [display]
 window/size=1
 ''')
+    (d/'main.tscn').write_text('[gd_scene format=3]\n[node name="Main" type="Node"]\n')
+    cfg.write_text(cfg.read_text().replace('[application]', '[application]\nrun/main_scene="res://main.tscn"'))
     def inspect():
         return json.loads(qa('inspect', d).split('input_audit: ')[1].splitlines()[0])
     info = inspect()
@@ -53,12 +56,23 @@ window/size=1
     info = inspect()
     assert info['touch_buttons'] == ['jump'] and not info['touch_mapping_verified']
     assert info['touch_mapping'] == 'touch_mapping_declared'
-    cfg.write_text(cfg.read_text().replace('4.8','4.7'))
+    orig = cfg.read_text()
+    for variant in [orig.replace('main.tscn','missing.tscn'),orig.replace('"4.8"','"4.8", "C#"'),orig.replace('"4.8")','"4.7") ; "4.8"'),orig+'[autoload]\nBad="*res://missing.gd"\n']:
+        cfg.write_text(variant);qa('inspect',d,False)
+    cfg.write_text(orig)
+    for name,body in [('export_presets.cfg',''),('test.gd','@tool\nextends Node'),('test.gd','FileAccess.open("res://rules.dat",1)'),('test.jks','')]:
+        f=d/name;f.write_text(body);qa('inspect',d,False);f.unlink()
+    (d/'a.gd').write_text('Input.get_vector("left","right","up","down")')
+    assert 'left' in inspect()['action_refs']
+    cfg.write_text(orig.replace('4.8','4.7'))
     qa('inspect', d, False)
     log = d/'run.log'
     log.write_text('ERROR: simulated game log line, app itself is healthy\n')
     qa('stdout', log)
     qa('stderr', log, False)
+    log.write_text('ERROR: Failed to load bonus level (simulated tutorial)')
+    qa('stdout',log);qa('stderr',log,False)
+    log.write_text('TEST_FAIL: missing target');qa('stdout',log,False)
     for err in ['SCRIPT ERROR: Parse Error', 'ERROR: Failed to load resource',
                 'ERROR: custom\n    at: main', 'Segmentation fault', 'libc.musl']:
         log.write_text(err)

@@ -1,17 +1,19 @@
 import sys,re,json,subprocess as sp,zipfile
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from input_audit import summarize
+from triage import scan, PRIVATE
+if len(sys.argv)<3:raise SystemExit('inspect SRC | stdout/stderr/log FILE | apk APK JAR')
 mode,p,*arg=sys.argv[1:];p=Path(p).resolve()
 def need(ok,msg):
     if not ok:raise SystemExit(msg)
 if mode=='inspect':
-    need(not (p/'project.godot').is_symlink(),'symlink')
-    t=(p/'project.godot').read_text(encoding='utf-8-sig')
-    print('\n'.join(l for l in t.splitlines() if l.startswith(('config/features','run/main_scene','renderer/','common/physics','window/','run/max_fps'))))
-    print('input_audit:',json.dumps(summarize(p),ensure_ascii=False))
-    risk=[str(x.relative_to(p)) for x in p.rglob('*') if x.is_symlink() or x.suffix.lower() in ('.cs','.csproj','.gdextension','.so','.aar','.jks','.keystore','.p12') or x.name in ('addons','android','export_credentials.cfg','.env')]
-    print('review:',risk[:60]);need(not risk and re.search(r'(?m)^config/features\s*=.*"4\.8"',t),'转人工复核')
+    try: result = scan(p)
+    except (OSError,ValueError) as e:
+        print('triage:',json.dumps(dict(status='STOP',stop=[str(e)]),ensure_ascii=False))
+        raise SystemExit(2)
+    print('input_audit:',json.dumps(result.pop('input'),ensure_ascii=False))
+    print('triage:',json.dumps(result,ensure_ascii=False))
+    if result['status'] != 'STATIC_ONLY': raise SystemExit(2 if result['stop'] else 3)
 elif mode in ('log','stdout','stderr'):
     # In mixed logs, unknown ERROR lines require review, not silent acceptance.
     serious = re.compile(r'SCRIPT ERROR|Parse Error|libc\.musl|calling init: /(?:usr/)?lib/|Segmentation fault|corrupted size')
@@ -21,7 +23,7 @@ elif mode in ('log','stdout','stderr'):
     for i,line in enumerate(lines):
         error=line.lstrip().startswith('ERROR:')
         trace=i+1<len(lines) and lines[i+1].lstrip().startswith(('at:','at '))
-        if serious.search(line) or (error and (mode=='stderr' or engine.match(line.lstrip()) or trace)):
+        if re.match(r'^\s*(?:TEST_FAIL|PORT_FAIL)(?:\s|:|$)',line) or serious.search(line) or (error and (mode=='stderr' or (mode=='log' and engine.match(line.lstrip())) or trace)):
             bad.append(i+1)
         elif error:
             review.append(i+1)
@@ -33,7 +35,7 @@ elif mode=='apk':
         need({'AndroidManifest.xml','classes.dex','lib/arm64-v8a/libgodot_android.so'}<=names,'APK layout')
         need({n.split('/')[1] for n in names if n.startswith('lib/') and n.endswith('.so')}=={'arm64-v8a'},'ABI')
         need(any(n.startswith('assets/') and n.endswith(('project.binary','.pck','project.godot')) for n in names),'payload')
-        need(not any(n.lower().endswith(('.jks','.keystore','.p12','export_credentials.cfg','.env')) for n in names),'private files')
+        need(not any(PRIVATE.search(n) or n.lower().endswith(('.jks','.keystore','.p12','export_credentials.cfg','.env')) for n in names),'private files')
     t=sp.check_output(['/usr/bin/java','-jar',arg[0],'verify','--verbose','--print-certs',str(p)],text=True,env={'PATH':'/usr/bin:/bin','LANG':'C'})
     for v in ('v2','v3'):need(re.search('Verified using '+v+' scheme .*: true',t),v)
     cert=re.findall(r'(?m)^Signer #\d+ certificate SHA-256 digest: ([0-9a-fA-F]{64})',t)
