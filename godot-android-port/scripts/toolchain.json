@@ -1,0 +1,96 @@
+{
+  "Godot_v4.8-stable_android_release.perfetto.apk": {
+    "url": "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_android_release.perfetto.apk",
+    "sha256": "530c649826e51a357093ad8a2f8d00ced04e4a811659291080968cc192c51f01",
+    "sha512": "72dd6d965f2e8179ad6a8bcc3da69d40d477a941b807e1506a83bdb8b7b8a283fd84b7b9c41627c2d683afef9417a2c7b317b9e9e731648cf2018ad86ac97e52"
+  },
+  "Godot_v4.8-stable_linux.arm64.zip": {
+    "url": "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.arm64.zip",
+    "sha256": "0d9b5588338eec74d190e0b48f2c5667a67dbfc6571be2ef1372a1363fdda8eb",
+    "sha512": "c137be7214ece88592209cb92d9b6e23c841941a2ddd919469232cff6acd284d9122cdec958bc791277da62b0520d828c370894601cbffc087054bcfa90a289c"
+  },
+  "libapksig-java_35.0.2-1_all.deb": {
+    "url": "https://deb.debian.org/debian/pool/main/a/android-platform-tools-apksig/libapksig-java_35.0.2-1_all.deb",
+    "sha256": "231c0f14ff5362b62bf92cdfdfbad6338f45f8c2e612dc4c1c96b542160ffe2f"
+  },
+  "apksigner_35.0.2-1_all.deb": {
+    "url": "https://deb.debian.org/debian/pool/main/a/android-platform-tools-apksig/apksigner_35.0.2-1_all.deb",
+    "sha256": "5525a18d6a4cbb5025c2f74def51fa170b9eefdb98e3be18bb3d5207ed857797"
+  },
+  "libc6_2.35-0ubuntu3.20_arm64.deb": {
+    "url": "https://ports.ubuntu.com/ubuntu-ports/pool/main/g/glibc/libc6_2.35-0ubuntu3.20_arm64.deb",
+    "sha256": "dc2b7ffb8a7adce6b352157af192cdecf169ee48c24dce3b2bd1056f7ec133f5"
+  },
+  "libgcc-s1_12.3.0-1ubuntu1~22.04.5_arm64.deb": {
+    "url": "https://ports.ubuntu.com/ubuntu-ports/pool/main/g/gcc-12/libgcc-s1_12.3.0-1ubuntu1~22.04.5_arm64.deb",
+    "sha256": "9cdefb2e2bce06a41cc7a0daa3e61cef289d45218d8b0a95e4dded4a7f33a1cf"
+  },
+  "libbrotli1_1.0.9-2ubuntu0.1_arm64.deb": {
+    "url": "https://ports.ubuntu.com/ubuntu-ports/pool/main/b/brotli/libbrotli1_1.0.9-2ubuntu0.1_arm64.deb",
+    "sha256": "0075f476b18224d11d4643ffc353905343b74768995b4ad311b3e2bec5cf0455"
+  },
+  "libbz2-1.0_1.0.8-5ubuntu0.1_arm64.deb": {
+    "url": "https://ports.ubuntu.com/ubuntu-ports/pool/main/b/bzip2/libbz2-1.0_1.0.8-5ubuntu0.1_arm64.deb",
+    "sha256": "facd10a2446b6c75a95fcbaedf2303126ac2f669413f423dabda41047539f8a9"
+  },
+  "libcap2_2.44-1ubuntu0.22.04.3_arm64.deb": {
+    "url": "https://ports.ubuntu.com/ubuntu-ports/pool/main/libc/libcap2/libcap2_2.44-1ubuntu0.22.04.3_arm64.deb",
+    "sha256": "7a8eb6549355a16f327ede574f12e6ebed983b52ab38ce4a618e6e9274b9d4f5"
+  },
+  "libdbus-1-3_1.12.20-2ubuntu4.3_arm64.deb": {
+    "url": "https://ports.ubuntu.com/ubuntu-ports/pool/main/d/dbus/libdbus-1-3_1.12.20-2ubuntu4.3_arm64.deb",
+    "sha256": "323523ddb7974386e50fd786d0d2fa654416fa1454518afb80ca96fcd0dd7f27"
+  },
+  "libexpat1_2.4.7-1ubuntu0.14_arm64.deb": {
+    "url": "https://ports.ubuntu.com/ubuntu-ports/pool/main/e/expat/libexpat1_2.4.7-1ubuntu0.14_arm64.deb",
+    "sha256": "30b6b2daef25b8850942460a175a533b70107e9e5239c9f71d17f46b431b4b24"
+  },
+  "libfontconfig1_2.13.1-4.2ubuntu5_arm64.deb": {
+    "url": "https://ports.ubuntu.com/ubuntu-ports/pool/main/f/fontconfig/libfontconfig1_2.13.1-4.2ubuntu5_arm64.deb",
+    "sha256": "4acdc48678549bfd1b7b0cc3b976d754fc08dea0643ca6806ffc913fb0e9ade4"
+  },
+  "libfreetype6_2.11.1+dfsg-1ubuntu0.4_arm64.deb": {
+    "url": "https://ports.ubuntu.com/ubuntu-ports/pool/main/f/freetype/libfreetype6_2.11.1+dfsg-1ubuntu0.4_arm64.deb",
+    "sha256": "b23caf185b629e45d931204a5911f599e437870d1af64028f2db1f5bec53dc51"
+  },
+  "libgcrypt20_1.9.4-3ubuntu3.3_arm64.deb": {
+    "url": "https://ports.ubuntu.com/ubuntu-ports/pool/main/libg/libgcrypt20/libgcrypt20_1.9.4-3ubuntu3.3_arm64.deb",
+    "sha256": "bd98a709641e7e61c8798bb84030886a96fd56424b053a6e9996a8391ce20597"
+  },
+  "libgpg-error0_1.43-3_arm64.deb": {
+    "url": "https://ports.ubuntu.com/ubuntu-ports/pool/main/libg/libgpg-error/libgpg-error0_1.43-3_arm64.deb",
+    "sha256": "ffa9029cdeb2786e0db1f614f3d2205f75f466a66b25e22aa89ecdf814491875"
+  },
+  "liblz4-1_1.9.3-2build2_arm64.deb": {
+    "url": "https://ports.ubuntu.com/ubuntu-ports/pool/main/l/lz4/liblz4-1_1.9.3-2build2_arm64.deb",
+    "sha256": "3e2274893e0963c758f0d18ba80d033736909373247a7deb211e9ff590a09133"
+  },
+  "liblzma5_5.2.5-2ubuntu1.2_arm64.deb": {
+    "url": "https://ports.ubuntu.com/ubuntu-ports/pool/main/x/xz-utils/liblzma5_5.2.5-2ubuntu1.2_arm64.deb",
+    "sha256": "e98ef4ff8c23c34fd2fd13a341d69fd1240a0af790682c3afb93dac6c87d995a"
+  },
+  "libpng16-16_1.6.37-3ubuntu0.7_arm64.deb": {
+    "url": "https://ports.ubuntu.com/ubuntu-ports/pool/main/libp/libpng1.6/libpng16-16_1.6.37-3ubuntu0.7_arm64.deb",
+    "sha256": "67f20e8081e52ff3eb67932cb56f476132d48f43db8dd7faf04004b54c17ef4a"
+  },
+  "libsystemd0_249.11-0ubuntu3.23_arm64.deb": {
+    "url": "https://ports.ubuntu.com/ubuntu-ports/pool/main/s/systemd/libsystemd0_249.11-0ubuntu3.23_arm64.deb",
+    "sha256": "a50379fcab4a6b974c5ee983ab2abd4341768a857715f2e8b855d3610dd73389"
+  },
+  "libudev1_249.11-0ubuntu3.23_arm64.deb": {
+    "url": "https://ports.ubuntu.com/ubuntu-ports/pool/main/s/systemd/libudev1_249.11-0ubuntu3.23_arm64.deb",
+    "sha256": "23f6d546ce43012ddc5b24bf9428fd74be20e161f90058287af612f590e82731"
+  },
+  "libuuid1_2.37.2-4ubuntu3.6_arm64.deb": {
+    "url": "https://ports.ubuntu.com/ubuntu-ports/pool/main/u/util-linux/libuuid1_2.37.2-4ubuntu3.6_arm64.deb",
+    "sha256": "2478ccd8df956d8e5cf087bff1471bcd9991838be9c7999e5737d092034c492d"
+  },
+  "libzstd1_1.4.8+dfsg-3build1_arm64.deb": {
+    "url": "https://ports.ubuntu.com/ubuntu-ports/pool/main/libz/libzstd/libzstd1_1.4.8+dfsg-3build1_arm64.deb",
+    "sha256": "0102eb80384c2432c4be819663341a1c4e511d05f13ec1467643696531ec6491"
+  },
+  "zlib1g_1.2.11.dfsg-2ubuntu9.2_arm64.deb": {
+    "url": "https://ports.ubuntu.com/ubuntu-ports/pool/main/z/zlib/zlib1g_1.2.11.dfsg-2ubuntu9.2_arm64.deb",
+    "sha256": "cfd99d1ca41e710fdd3f68bfdc4d36dd24e14377656764f00b215b89cf6976e8"
+  }
+}
